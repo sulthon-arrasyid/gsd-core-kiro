@@ -1,0 +1,29 @@
+name: Kiro Power validation
+
+on:
+  push:
+    branches:
+      - feature/kiro-runtime
+    paths:
+      - "integrations/kiro/**"
+      - ".github/workflows/kiro-power-validation.yml"
+  pull_request:
+    paths:
+      - "integrations/kiro/**"
+      - ".github/workflows/kiro-power-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-power:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Validate Kiro Power package
+        run: node integrations/kiro/scripts/validate-power.mjs
