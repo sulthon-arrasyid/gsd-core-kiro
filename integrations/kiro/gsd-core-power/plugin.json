@@ -1,0 +1,20 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "gsd-core-kiro",
+  "version": "0.1.0",
+  "description": "Use GSD Core's structured project planning and development workflows from Kiro. Experimental compatibility layer; workflow parity is not yet complete.",
+  "author": {
+    "name": "GSD Core Kiro Integration Contributors"
+  },
+  "keywords": [
+    "gsd",
+    "gsd-core",
+    "spec-driven-development",
+    "project-planning",
+    "roadmap",
+    "requirements",
+    "kiro"
+  ],
+  "homepage": "https://github.com/sulthon-arrasyid/gsd-core-kiro/tree/feature/kiro-runtime/integrations/kiro",
+  "repository": "https://github.com/sulthon-arrasyid/gsd-core-kiro"
+}
