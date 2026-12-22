@@ -47,6 +47,27 @@ if (manifest) {
   }
 }
 
+const templateDir = path.join(integrationDir, "project-template");
+const workspaceMcpPath = path.join(templateDir, ".kiro", "settings", "mcp.json");
+const workspaceMcp = readJson(workspaceMcpPath);
+if (workspaceMcp) {
+  const server = workspaceMcp.mcpServers?.["gsd-core"];
+  if (!server || server.command !== "node" || server.disabled !== false) {
+    fail("Workspace mcp.json must declare an enabled gsd-core server launched with node.");
+  }
+  if (!Array.isArray(server?.args) || server.args.length !== 1 ||
+      !server.args[0].endsWith("/.kiro/scripts/gsd-mcp-server.mjs") ||
+      !server.args[0].startsWith("<ABSOLUTE_PROJECT_PATH>/")) {
+    fail("Workspace mcp.json must use the documented absolute project path placeholder.");
+  }
+  if (!Array.isArray(server?.autoApprove) || server.autoApprove.length !== 0) {
+    fail("Workspace MCP autoApprove must remain empty for initial safety.");
+  }
+}
+
+const launcherPath = path.join(templateDir, ".kiro", "scripts", "gsd-mcp-server.mjs");
+if (!fs.existsSync(launcherPath)) fail("Workspace MCP launcher is missing.");
+
 const skillsDir = path.join(powerDir, "skills");
 let skillCount = 0;
 
@@ -105,5 +126,6 @@ if (errors.length > 0) {
   console.log("Kiro Power validation passed.");
   console.log(`- Manifest: ${path.relative(integrationDir, manifestPath)}`);
   console.log(`- Agent Skills: ${skillCount}`);
+  console.log("- Workspace MCP template: valid");
   console.log("- Runtime integration: not tested by this validator");
 }
