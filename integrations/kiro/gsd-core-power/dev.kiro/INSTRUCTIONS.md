@@ -1,6 +1,6 @@
 # GSD Core for Kiro
 
-This Power is an experimental Kiro integration for GSD Core.
+This Power is an experimental integration for **Kiro IDE desktop only**. Kiro CLI, Web, and Mobile are not supported targets in this phase.
 
 It is designed to progressively expose GSD's structured development methods through Kiro-native Agent Skills. It is not yet a complete port of GSD Core's runtime, installer, agent dispatch, lifecycle hooks, or model routing.
 
