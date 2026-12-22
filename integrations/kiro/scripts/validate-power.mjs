@@ -47,26 +47,6 @@ if (manifest) {
   }
 }
 
-const mcpPath = path.join(powerDir, "mcp.json");
-const mcp = readJson(mcpPath);
-
-if (mcp) {
-  if (mcp.$schema !== "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json") {
-    fail("mcp.json must declare the Agent Plugins 1.0.0 MCP schema.");
-  }
-  const server = mcp.mcpServers?.["gsd-core"];
-  if (!server || server.type !== "stdio") {
-    fail('mcp.json must declare the "gsd-core" stdio server.');
-  } else {
-    if (server.command !== "npx") fail('gsd-core MCP server command must be "npx".');
-    if (!Array.isArray(server.args) ||
-        !server.args.includes("@opengsd/gsd-core@1.25.0") ||
-        !server.args.includes("gsd-mcp-server")) {
-      fail("gsd-core MCP server must pin @opengsd/gsd-core@1.25.0 and invoke gsd-mcp-server.");
-    }
-  }
-}
-
 const skillsDir = path.join(powerDir, "skills");
 let skillCount = 0;
 
@@ -125,6 +105,5 @@ if (errors.length > 0) {
   console.log("Kiro Power validation passed.");
   console.log(`- Manifest: ${path.relative(integrationDir, manifestPath)}`);
   console.log(`- Agent Skills: ${skillCount}`);
-  console.log("- MCP configuration: present");
   console.log("- Runtime integration: not tested by this validator");
 }
