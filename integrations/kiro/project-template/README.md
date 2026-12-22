@@ -8,15 +8,16 @@ This template connects the current Kiro IDE workspace to the published GSD Core 
 2. Copy the template's `.kiro/settings/mcp.json` into the project's `.kiro/settings/mcp.json`.
 3. Copy `.kiro/scripts/gsd-mcp-server.mjs` into the project's `.kiro/scripts/gsd-mcp-server.mjs`.
 4. If either destination already exists, inspect and merge the configuration manually. Do not overwrite existing project configuration.
-5. Ensure Node.js 24 or newer and npm/npx are available in the environment used by Kiro IDE.
-6. Enable MCP support in Kiro IDE. Save the MCP config; Kiro should reload the server.
-7. In the MCP Servers view, verify that `gsd-core` connects and exposes `gsd_invoke_command`, `gsd_read_state`, and `gsd_write_state`.
+5. In the copied `.kiro/settings/mcp.json`, replace `<ABSOLUTE_PROJECT_PATH>` with the absolute path to this project. Use forward slashes in the path, including on Windows. Example: `C:/work/my-project/.kiro/scripts/gsd-mcp-server.mjs`.
+6. Ensure Node.js 24 or newer and npm/npx are available in the environment used by Kiro IDE.
+7. Enable MCP support in Kiro IDE. Save the MCP config; Kiro should reload the server.
+8. In the MCP Servers view, verify that `gsd-core` connects and exposes `gsd_invoke_command`, `gsd_read_state`, and `gsd_write_state`.
 
-The launcher uses the current workspace directory as GSD's working directory and refuses to start unless `.kiro/settings/mcp.json` exists there. This fail-closed check helps prevent state access from silently targeting the wrong directory.
+**Important:** The launcher path in `args` must be absolute. Kiro IDE has had versions where relative MCP script paths resolved from the Kiro installation directory rather than the workspace. The launcher then derives the project root from its own file location and starts GSD with that root as its working directory.
 
 ## Why a launcher?
 
-Kiro IDE's documented local MCP configuration supports `command`, `args`, and `env`, but does not document a `cwd` property. GSD's MCP server scopes planning-state access to its process working directory. This launcher explicitly starts the upstream server with the Kiro workspace root as its working directory.
+Kiro IDE's documented local MCP configuration supports `command`, `args`, and `env`, but does not document a `cwd` property. GSD's MCP server scopes planning-state access to its process working directory. This launcher explicitly starts the upstream server with the project root as its working directory.
 
 ## Notes
 
