@@ -5,7 +5,7 @@
 
 ## Scope
 
-Kiro is a unified agent harness exposed through IDE, CLI, Web, and Mobile clients. This integration currently targets Kiro IDE and Kiro CLI through a Kiro Power. Client-specific availability must not be generalized without checking the feature matrix.
+This integration targets **Kiro IDE desktop only**. Kiro CLI, Web, and Mobile are explicitly out of scope for this phase. Kiro's product-wide feature matrix is useful background, but only IDE behavior is relevant to acceptance; a capability being available in another Kiro surface does not count as an IDE test.
 
 ## Capability evidence
 
