@@ -3,7 +3,7 @@
     "gsd-core": {
       "command": "node",
       "args": [
-        ".kiro/scripts/gsd-mcp-server.mjs"
+        "<ABSOLUTE_PROJECT_PATH>/.kiro/scripts/gsd-mcp-server.mjs"
       ],
       "disabled": false,
       "autoApprove": []
