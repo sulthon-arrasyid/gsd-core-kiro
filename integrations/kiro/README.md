@@ -7,7 +7,10 @@ Experimental, out-of-tree Kiro integration for GSD Core.
 ## Package layout
 
 - `gsd-core-power/` — installable Kiro Power using the Agent Plugins format.
+- `gsd-core-power/mcp.json` — connects Kiro to GSD Core's published companion MCP server.
+- `gsd-core-power/skills/gsd-core-engine-bridge/` — safe instructions for using the GSD engine tools.
 - `scripts/validate-power.mjs` — dependency-free structural validation.
+- `docs/kiro-host-capability-matrix.md` — documented Kiro capabilities and unknowns.
 - `docs/kiro-integration-audit.md` — architecture decision and audit findings.
 
 ## Local installation
@@ -21,7 +24,9 @@ Experimental, out-of-tree Kiro integration for GSD Core.
 
 5. Invoke `/gsd-kiro-smoke-test` to verify that the Power's skill is discoverable.
 
-This is only a packaging/discovery smoke test. It does not verify GSD engine dispatch, hooks, model routing, or end-to-end workflow compatibility.
+The Power also declares the upstream `gsd-mcp-server` as an MCP server. After installation, enable MCP in Kiro if it is disabled, then confirm that the GSD Core tools appear in the MCP tool list. The `gsd-core-engine-bridge` skill explains the safe invocation and state-write contract.
+
+This validates MCP server discovery only. It does not verify a complete GSD workflow, sub-agent parity, hooks, model routing, or end-to-end workflow compatibility.
 
 ## Validation
 
