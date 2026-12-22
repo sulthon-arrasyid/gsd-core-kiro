@@ -27,3 +27,5 @@ jobs:
           node-version: "24"
       - name: Validate Kiro Power package
         run: node integrations/kiro/scripts/validate-power.mjs
+      - name: Test workspace launcher root resolution
+        run: node --test integrations/kiro/tests/gsd-mcp-launcher.test.mjs
