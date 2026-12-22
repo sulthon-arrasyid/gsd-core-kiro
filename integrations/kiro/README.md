@@ -1,6 +1,8 @@
 # GSD Core for Kiro
 
-Experimental, out-of-tree Kiro integration for GSD Core.
+Experimental, out-of-tree Kiro IDE integration for GSD Core.
+
+> **Supported target for this phase: Kiro IDE desktop only.** Kiro CLI, Web, and Mobile are out of scope and must not be represented as supported or tested.
 
 > **Status:** scaffold only. This package does not yet provide full GSD workflow parity. Do not use it as a replacement for a supported GSD runtime.
 
