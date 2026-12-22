@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "gsd-core": {
+      "type": "stdio",
+      "command": "npx",
+      "args": [
+        "--yes",
+        "--package",
+        "@opengsd/gsd-core@1.25.0",
+        "gsd-mcp-server"
+      ]
+    }
+  }
+}
