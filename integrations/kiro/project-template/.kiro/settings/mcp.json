@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "gsd-core": {
+      "command": "node",
+      "args": [
+        ".kiro/scripts/gsd-mcp-server.mjs"
+      ],
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
